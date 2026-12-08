@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,6 @@
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            /* Latar belakang tidak putih bersih (abu-abu kebiruan lembut) */
             background-color: #eef2f5; 
             height: 100vh;
             display: flex;
@@ -49,7 +48,6 @@
             font-size: 1.8rem;
         }
 
-        /* Logo di Tengah */
         .login-left img {
             max-width: 200px;
             width: 100%;
@@ -102,46 +100,40 @@
     <div class="login-card">
         <!-- BAGIAN KIRI: Branding & Logo -->
         <div class="login-left">
-            <!-- Teks Nama Perusahaan Lengkap -->
             <h2>CV. Bangkit Global Construction</h2>
             
             <hr style="width: 60px; border: 2px solid #b02a37; opacity: 1; margin-top: 15px; margin-bottom: 25px;">
             
-            <!-- Logo -->
-            <!-- Pastikan file 'LogoBGC.png' ada di folder public/img/ -->
             <img src="{{ asset('img/LogoBGC.png') }}" alt="Logo CV. BGC" onerror="this.style.display='none'">
             
-            <!-- Tulisan Sistem Manajemen di Bawah Logo -->
             <p class="mt-4" style="font-size: 1rem; opacity: 0.9;">Sistem Manajemen Proyek Terpadu</p>
         </div>
 
         <!-- BAGIAN KANAN: Form Login -->
         <div class="login-right">
-            <h3>Welcome!</h3>
+            <h3>Selamat Datang!</h3>
             
             <form method="POST" action="{{ route('login') }}">
                 @csrf
                 
                 <div class="mb-3">
-                    <label for="email" class="form-label fw-bold text-secondary">Email Address</label>
+                    <label for="email" class="form-label fw-bold text-secondary">Alamat Email</label>
                     <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="Masukkan email Anda" required autofocus>
                     @error('email')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                        <div class="invalid-feedback">Email atau kata sandi salah.</div>
                     @enderror
                 </div>
 
                 <div class="mb-3">
-                    <label for="password" class="form-label fw-bold text-secondary">Password</label>
-                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Masukkan password" required>
+                    <label for="password" class="form-label fw-bold text-secondary">Kata Sandi</label>
+                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Masukkan kata sandi" required>
                     @error('password')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                        <div class="invalid-feedback">Email atau kata sandi salah.</div>
                     @enderror
                 </div>
 
                 <button type="submit" class="btn btn-login">Masuk ke Sistem</button>
             </form>
-            
-            <!-- Link Register sudah dihilangkan sesuai kesepakatan (Aplikasi Tertutup) -->
         </div>
     </div>
 
