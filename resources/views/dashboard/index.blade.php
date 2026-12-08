@@ -23,7 +23,7 @@
         background-image: url('{{ asset('img/banner-bgc.jpg') }}');
         background-size: cover;
         background-position: center;
-        height: 300px;
+        height: 280px;
         border-radius: 0 0 20px 20px;
         margin-bottom: 2rem;
         margin-left: -2rem;
@@ -37,7 +37,7 @@
     .hero-overlay {
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: linear-gradient(to right, rgba(0, 90, 102, 0.95) 0%, rgba(0, 90, 102, 0.4) 100%);
+        background: linear-gradient(to right, rgba(0, 90, 102, 0.95) 0%, rgba(0, 90, 102, 0.3) 100%);
         z-index: 1;
     }
 
@@ -64,50 +64,51 @@
         text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
     }
 
-    /* --- Gaya Kartu & Tabel --- */
+    /* --- Gaya Kartu Statistik Modern --- */
     .stat-card {
-        background-color: #ffffff !important;
         border: none;
-        border-radius: 15px; 
-        box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+        border-radius: 18px; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
         transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
     }
 
     .stat-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-8px);
         box-shadow: 0 15px 35px rgba(0,0,0,0.1);
     }
 
-    .card-solid-tosca {
+    /* Warna Kartu */
+    .card-gradient-tosca {
         background: linear-gradient(135deg, #005a66 0%, #007b8a 100%) !important;
         color: white !important;
     }
-    .card-solid-lightblue {
+    .card-gradient-blue {
         background: linear-gradient(135deg, #007b8a 0%, #00a8b5 100%) !important; 
         color: white !important;
     }
-    /* Warna Selesai Diubah Menjadi Biru Muda */
-    .card-solid-teal {
+    .card-gradient-cyan {
         background: linear-gradient(135deg, #0096c7 0%, #00b4d8 100%) !important; 
         color: white !important;
     }
-    .card-solid-red {
+    .card-gradient-red {
         background: linear-gradient(135deg, #8c212b 0%, #b02a37 100%) !important; 
         color: white !important;
     }
 
-    .icon-box-white {
-        width: 55px;
-        height: 55px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        background: rgba(255, 255, 255, 0.2) !important;
-        color: #ffffff !important; 
+    /* Ikon Melayang di Kartu */
+    .icon-float {
+        position: absolute;
+        right: 20px;
+        bottom: 15px;
+        font-size: 4rem;
+        opacity: 0.15;
+        transform: rotate(-15deg);
+        z-index: 0;
     }
 
+    /* Tabel Modern */
     .table-custom th {
         border-top: none;
         border-bottom: 2px solid #eaecf0;
@@ -115,7 +116,7 @@
         color: #007b8a !important; 
         font-weight: 700;
         text-transform: uppercase;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         letter-spacing: 1px;
         padding: 1rem;
     }
@@ -145,6 +146,7 @@
         margin-right: 15px;
     }
 
+    /* Progress Bar Gradasi */
     .progress-bar-custom {
         background: linear-gradient(90deg, #007b8a 0%, #00d2d3 100%) !important; 
         border-radius: 10px;
@@ -159,23 +161,23 @@
     <div class="hero-banner shadow-sm">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1 class="mb-2">Membangun Masa Depan</h1>
-            <p class="mb-0" style="font-size: 1.2rem;">CV. Bangkit Global Construction - Solusi Terpercaya Proyek Konstruksi & Renovasi Anda.</p>
+            <h1 class="mb-2">Selamat Datang di Dashboard</h1>
+            <p class="mb-0" style="font-size: 1.2rem;">Pantau seluruh progres proyek konstruksi CV. Bangkit Global Construction.</p>
         </div>
     </div>
 
     <!-- KONTEN DASHBOARD -->
     <div class="container-fluid px-0">
         
-        <!-- HEADER (SAPAAN DI LUAR BANNER) -->
+        <!-- HEADER & TANGGAL -->
         <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
             <div>
                 <h2 class="fw-bold mb-1" style="color: #333;">Dashboard Overview</h2>
-                <p class="mb-0 text-muted">Selamat datang kembali, <strong>{{ Auth::user()->name }}</strong>.</p>
+                <p class="mb-0 text-muted">Halo, <strong>{{ Auth::user()->name }}</strong>! Berikut ringkasan proyek hari ini.</p>
             </div>
             <div>
-                <span class="badge px-3 py-2 rounded-pill bg-white shadow-sm" style="color: #555; border: 1px solid #ddd;">
-                    <i class="fa-regular fa-calendar me-2"></i> {{ date('d F Y') }}
+                <span class="badge px-4 py-2 rounded-pill bg-white shadow-sm" style="color: #555; border: 1px solid #ddd; font-size: 0.9rem;">
+                    <i class="fa-regular fa-calendar-check me-2 text-tosca"></i> {{ date('d F Y') }}
                 </span>
             </div>
         </div>
@@ -184,45 +186,33 @@
         <div class="row mb-4">
             <!-- Total Proyek -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card stat-card card-solid-tosca h-100">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9;">Total Proyek</p>
-                            <h2 class="mb-0 fw-bold text-white">{{ $totalProyek }}</h2>
-                        </div>
-                        <div class="icon-box-white">
-                            <i class="fa-solid fa-building"></i>
-                        </div>
+                <div class="card stat-card card-gradient-tosca h-100">
+                    <div class="card-body p-4 position-relative">
+                        <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9; letter-spacing: 1px;">Total Proyek</p>
+                        <h2 class="mb-0 fw-bold" style="font-size: 2.5rem;">{{ $totalProyek }}</h2>
+                        <i class="fa-solid fa-building icon-float"></i>
                     </div>
                 </div>
             </div>
 
             <!-- Berjalan -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card stat-card card-solid-lightblue h-100">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9;">Berjalan</p>
-                            <h2 class="mb-0 fw-bold text-white">{{ $proyekBerjalan }}</h2>
-                        </div>
-                        <div class="icon-box-white">
-                            <i class="fa-solid fa-person-digging"></i>
-                        </div>
+                <div class="card stat-card card-gradient-blue h-100">
+                    <div class="card-body p-4 position-relative">
+                        <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9; letter-spacing: 1px;">Sedang Berjalan</p>
+                        <h2 class="mb-0 fw-bold" style="font-size: 2.5rem;">{{ $proyekBerjalan }}</h2>
+                        <i class="fa-solid fa-person-digging icon-float"></i>
                     </div>
                 </div>
             </div>
 
-            <!-- Selesai (Sekarang Biru) -->
+            <!-- Selesai -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card stat-card card-solid-teal h-100">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9;">Selesai</p>
-                            <h2 class="mb-0 fw-bold text-white">{{ $proyekSelesai }}</h2>
-                        </div>
-                        <div class="icon-box-white">
-                            <i class="fa-solid fa-check-double"></i>
-                        </div>
+                <div class="card stat-card card-gradient-cyan h-100">
+                    <div class="card-body p-4 position-relative">
+                        <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9; letter-spacing: 1px;">Selesai</p>
+                        <h2 class="mb-0 fw-bold" style="font-size: 2.5rem;">{{ $proyekSelesai }}</h2>
+                        <i class="fa-solid fa-check-double icon-float"></i>
                     </div>
                 </div>
             </div>
@@ -230,15 +220,11 @@
             <!-- Total Nilai Kontrak (Owner Only) -->
             @if(Auth::user()->role == 'owner')
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card stat-card card-solid-red h-100">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9;">Nilai Kontrak</p>
-                            <h4 class="mb-0 fw-bold text-white">Rp {{ number_format($totalNilaiKontrak, 0, ',', '.') }}</h4>
-                        </div>
-                        <div class="icon-box-white">
-                            <i class="fa-solid fa-money-bill-trend-up"></i>
-                        </div>
+                <div class="card stat-card card-gradient-red h-100">
+                    <div class="card-body p-4 position-relative">
+                        <p class="text-uppercase mb-2" style="font-size: 0.75rem; font-weight: 700; opacity: 0.9; letter-spacing: 1px;">Nilai Kontrak</p>
+                        <h3 class="mb-0 fw-bold" style="font-size: 1.8rem;">Rp {{ number_format($totalNilaiKontrak, 0, ',', '.') }}</h3>
+                        <i class="fa-solid fa-money-bill-trend-up icon-float"></i>
                     </div>
                 </div>
             </div>
@@ -250,9 +236,9 @@
             <!-- TABEL PROYEK TERBARU (Kiri) -->
             <div class="col-lg-8 mb-4">
                 <div class="card stat-card h-100">
-                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid #eaecf0;">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid #eaecf0; border-radius: 18px 18px 0 0;">
                         <h5 class="mb-0 fw-bold" style="color: #333;">Proyek Terbaru</h5>
-                        <a href="{{ route('proyek.index') }}" class="btn btn-sm btn-light text-tosca fw-bold">Lihat Semua</a>
+                        <a href="{{ route('proyek.index') }}" class="btn btn-sm btn-light text-tosca fw-bold">Lihat Semua <i class="fa-solid fa-arrow-right ms-1"></i></a>
                     </div>
                     <div class="card-body p-0">
                         <div class="table-responsive">
@@ -314,8 +300,8 @@
             <!-- BAR CHART (Kanan) -->
             <div class="col-lg-4 mb-4">
                 <div class="card stat-card h-100">
-                    <div class="card-header bg-white border-0 py-3" style="border-bottom: 1px solid #eaecf0;">
-                        <h5 class="mb-0 fw-bold" style="color: #333;">Statistik Status Proyek</h5>
+                    <div class="card-header bg-white border-0 py-3" style="border-bottom: 1px solid #eaecf0; border-radius: 18px 18px 0 0;">
+                        <h5 class="mb-0 fw-bold" style="color: #333;">Statistik Proyek</h5>
                     </div>
                     <div class="card-body d-flex justify-content-center align-items-center p-4">
                         <div style="position: relative; height: 250px; width: 100%;">
@@ -341,9 +327,9 @@
                     label: 'Jumlah Proyek',
                     data: [{{ $proyekBaru }}, {{ $proyekBerjalan }}, {{ $proyekSelesai }}],
                     backgroundColor: [
-                        '#005a66', // Tosca Gelap (Baru)
-                        '#00a8b5', // Biru Langit (Berjalan)
-                        '#b02a37'  // Merah Marun (Selesai)
+                        '#005a66', // Tosca Gelap
+                        '#00a8b5', // Biru Langit
+                        '#b02a37'  // Merah Marun
                     ],
                     borderColor: [
                         '#004a55',
