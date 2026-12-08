@@ -23,9 +23,9 @@
         box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
     }
 
-    /* Header Card Netral (Abu-abu Gelap/Navy) */
-    .card-header-dark {
-        background: #2c3e50 !important;
+    /* Header Card Menggunakan Warna Tosca */
+    .card-header-tosca {
+        background: linear-gradient(135deg, #005a66 0%, #007b8a 100%) !important;
         color: white !important;
         border-radius: 15px 15px 0 0 !important;
         padding: 1rem 1.5rem;
@@ -48,9 +48,9 @@
     .task-text { flex-grow: 1; font-weight: 600; color: #333; font-size: 1rem; }
     .task-text.done { text-decoration: line-through; color: #8898aa; }
 
-    /* Progress Bar Gradasi Netral */
+    /* Progress Bar Gradasi Tosca */
     .progress-bar-custom {
-        background: linear-gradient(90deg, #6c757d 0%, #2c3e50 100%) !important;
+        background: linear-gradient(90deg, #007b8a 0%, #00d2d3 100%) !important;
         border-radius: 10px;
     }
 </style>
@@ -70,7 +70,7 @@
         <!-- INFO PROYEK -->
         <div class="col-lg-4 mb-4">
             <div class="card card-custom h-100">
-                <div class="card-header card-header-dark border-0">
+                <div class="card-header card-header-tosca border-0">
                     <h5 class="fw-bold mb-0"><i class="fa-solid fa-circle-info me-2"></i>Informasi Proyek</h5>
                 </div>
                 <div class="card-body p-4">
@@ -91,7 +91,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="fw-bold mb-0" style="color: #333;">Progress Pekerjaan</h6>
-                        <h4 class="fw-bolder mb-0" style="color: #2c3e50;">{{ $proyek->progress }}%</h4>
+                        <h4 class="fw-bolder mb-0" style="color: #007b8a;">{{ $proyek->progress }}%</h4>
                     </div>
                     <div class="progress" style="height: 12px; border-radius: 10px; background-color: #eaecf0;">
                         <div class="progress-bar progress-bar-custom" role="progressbar" style="width: {{ $proyek->progress }}%;" aria-valuenow="{{ $proyek->progress }}" aria-valuemin="0" aria-valuemax="100"></div>
@@ -101,7 +101,7 @@
 
             <div class="card card-custom">
                 <div class="card-header bg-white border-0 pt-4 px-4 pb-2">
-                    <h5 class="fw-bold mb-0" style="color: #333;"><i class="fa-solid fa-list-check me-2" style="color: #2c3e50;"></i>Daftar Pekerjaan</h5>
+                    <h5 class="fw-bold mb-0" style="color: #333;"><i class="fa-solid fa-list-check me-2 text-tosca"></i>Daftar Pekerjaan</h5>
                 </div>
                 <div class="card-body p-4">
                     @forelse($proyek->pekerjaan as $kerja)
