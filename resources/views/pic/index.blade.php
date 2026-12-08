@@ -26,10 +26,33 @@
         vertical-align: middle; padding: 1rem;
         border-bottom: 1px solid #eaecf0; color: #333 !important;
     }
-    .btn-action {
-        width: 35px; height: 35px; padding: 0;
-        display: inline-flex; align-items: center; justify-content: center;
-        border-radius: 8px; margin: 0 2px;
+
+    /* Tombol Aksi Polos */
+    .btn-action-plain {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.3rem 0;
+        border-radius: 6px;
+        text-decoration: none;
+        display: block;
+        width: 100%;
+        text-align: center;
+        transition: all 0.2s;
+        border: 1px solid #dee2e6;
+        color: #6c757d;
+        background: transparent;
+    }
+    .btn-action-plain:hover {
+        background: #f8f9fa;
+        color: #333;
+    }
+    .btn-action-danger {
+        color: #e63946;
+        border-color: #f5c6cb;
+    }
+    .btn-action-danger:hover {
+        background: #f8d7da;
+        color: #c82333;
     }
 </style>
 
@@ -66,7 +89,7 @@
                             <th>Nama PIC</th>
                             <th>Email</th>
                             <th>Terdaftar Pada</th>
-                            <th class="text-center" style="width: 120px;">Aksi</th>
+                            <th class="text-center" style="width: 100px;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -76,17 +99,19 @@
                             <td class="fw-semibold">{{ $pic->name }}</td>
                             <td class="text-muted">{{ $pic->email }}</td>
                             <td class="text-muted">{{ $pic->created_at->format('d M Y') }}</td>
-                            <td class="text-center">
-                                <a href="{{ route('pic.edit', $pic->id) }}" class="btn btn-warning btn-action text-white" title="Edit">
-                                    <i class="fa-solid fa-pen"></i>
-                                </a>
-                                <form action="{{ route('pic.destroy', $pic->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus PIC ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-danger btn-action" title="Hapus">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </form>
+                            <td>
+                                <div class="d-flex flex-column gap-1">
+                                    <a href="{{ route('pic.edit', $pic->id) }}" class="btn btn-action-plain">
+                                        Edit
+                                    </a>
+                                    <form action="{{ route('pic.destroy', $pic->id) }}" method="POST" class="m-0 w-100" onsubmit="return confirm('Yakin ingin menghapus PIC ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-action-plain btn-action-danger">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @empty

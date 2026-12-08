@@ -1,65 +1,60 @@
-<style>
-    .navbar-bgc {
-        background: linear-gradient(90deg, #005f6b 0%, #007b8a 100%);
-        border-bottom: 1px solid rgba(255, 255, 255, .15);
-    }
-    .navbar-bgc .nav-link {
-        opacity: .85;
-        border-bottom: 3px solid transparent;
-        transition: all .2s;
-    }
-    .navbar-bgc .nav-link:hover,
-    .navbar-bgc .nav-link.active {
-        opacity: 1;
-        border-bottom-color: #00d4d8; /* teal terang, senada kartu "Selesai" */
-    }
-</style>
-
-<nav class="navbar navbar-expand-lg navbar-dark navbar-bgc shadow-sm sticky-top">
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top" style="background: linear-gradient(135deg, #005a66 0%, #007b8a 100%);">
     <div class="container-fluid">
-        <!-- Nama Perusahaan Lengkap -->
-        <a class="navbar-brand fw-bold d-flex align-items-center text-white" href="{{ route('dashboard') }}">
-            <!-- Logo kecil (opsional) -->
-            <img src="{{ asset('img/LogoBGC.png') }}" alt="Logo" width="30" height="30" class="me-2 rounded" onerror="this.style.display='none'">
-            CV. Bangkit Global Construction
+        
+        <!-- KIRI: Logo & Nama Perusahaan -->
+        <a class="navbar-brand fw-bold d-flex align-items-center me-4" href="{{ route('dashboard') }}" style="color: #ffffff;">
+            <img src="{{ asset('img/LogoBGC.png') }}" alt="Logo" width="35" height="35" class="me-2 rounded" onerror="this.style.display='none'">
+            <span style="font-size: 1.1rem;">CV. Bangkit Global Construction</span>
         </a>
 
-        <!-- Tombol Toggle untuk Mobile -->
+        <!-- TOMBOL TOGGLE (Mobile) -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
         </button>
 
-        <!-- Menu -->
+        <!-- MENU (Di Kiri, Dibungkus Kotak) -->
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto">
+            <ul class="navbar-nav me-auto gap-2">
+                
                 <!-- Menu Dashboard -->
                 <li class="nav-item">
-                    <a class="nav-link fw-semibold text-white {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
+                    <a class="nav-link fw-semibold px-3 py-1 rounded {{ request()->routeIs('dashboard') ? 'bg-white text-dark' : 'text-white border border-light' }}" 
+                       href="{{ route('dashboard') }}" style="border-radius: 8px;">
+                        Dashboard
+                    </a>
                 </li>
 
-                <!-- Menu Khusus Admin -->
+                <!-- Menu Admin -->
                 @if(Auth::user()->role == 'admin')
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold text-white {{ request()->routeIs('proyek.*') ? 'active' : '' }}" href="{{ route('proyek.index') }}">Data Proyek</a>
+                        <a class="nav-link fw-semibold px-3 py-1 rounded {{ request()->routeIs('proyek.*') ? 'bg-white text-dark' : 'text-white border border-light' }}" 
+                           href="{{ route('proyek.index') }}" style="border-radius: 8px;">
+                            Data Proyek
+                        </a>
                     </li>
-                    <!-- Menu Kelola PIC -->
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold text-white {{ request()->routeIs('pic.*') ? 'active' : '' }}" href="{{ route('pic.index') }}">Kelola PIC</a>
+                        <a class="nav-link fw-semibold px-3 py-1 rounded {{ request()->routeIs('pic.*') ? 'bg-white text-dark' : 'text-white border border-light' }}" 
+                           href="{{ route('pic.index') }}" style="border-radius: 8px;">
+                            Kelola PIC
+                        </a>
                     </li>
                 @endif
 
-                <!-- Menu Khusus Owner -->
+                <!-- Menu Owner -->
                 @if(Auth::user()->role == 'owner')
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold text-white {{ request()->routeIs('rekap.*') ? 'active' : '' }}" href="{{ route('rekap.index') }}">Rekap Bulanan</a>
+                        <a class="nav-link fw-semibold px-3 py-1 rounded {{ request()->routeIs('rekap.*') ? 'bg-white text-dark' : 'text-white border border-light' }}" 
+                           href="{{ route('rekap.index') }}" style="border-radius: 8px;">
+                            Rekap Bulanan
+                        </a>
                     </li>
                 @endif
             </ul>
 
-            <!-- User Dropdown (Kanan) -->
+            <!-- KANAN: User Dropdown -->
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle fw-bold text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle fw-bold" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: #ffffff;">
                         <i class="fa-solid fa-user-circle me-1"></i> {{ Auth::user()->name }}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="navbarDropdown">
@@ -75,5 +70,6 @@
                 </li>
             </ul>
         </div>
+
     </div>
 </nav>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - CV. BGC</title>
+    <title>Login - CV. Bangkit Global Construction</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
@@ -11,7 +11,8 @@
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f4f6f9;
+            /* Latar belakang tidak putih bersih (abu-abu kebiruan lembut) */
+            background-color: #eef2f5; 
             height: 100vh;
             display: flex;
             align-items: center;
@@ -28,9 +29,8 @@
             display: flex;
             flex-wrap: wrap;
         }
-        /* Warna Biru Tosca sesuai logo BGC */
         .login-left {
-            background: linear-gradient(135deg, #007b8a 0%, #005a66 100%); 
+            background: linear-gradient(135deg, #005a66 0%, #007b8a 100%);
             color: white;
             padding: 40px;
             flex: 1;
@@ -41,19 +41,20 @@
             text-align: center;
             min-width: 300px;
         }
-        .login-left img {
-            max-width: 220px;
-            margin-bottom: 25px;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
-        }
+        
         .login-left h2 {
             font-weight: 700;
             margin-bottom: 5px;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            font-size: 1.8rem;
         }
-        .login-left p {
-            font-size: 0.95rem;
-            opacity: 0.9;
+
+        /* Logo di Tengah */
+        .login-left img {
+            max-width: 200px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
         }
         
         .login-right {
@@ -79,7 +80,6 @@
             background-color: #fff;
         }
         
-        /* Warna Merah Marun sesuai logo BGC */
         .btn-login {
             background: #b02a37; 
             border: none;
@@ -100,19 +100,24 @@
 <body>
 
     <div class="login-card">
-        <!-- BAGIAN KIRI: Branding -->
+        <!-- BAGIAN KIRI: Branding & Logo -->
         <div class="login-left">
-            <!-- Nanti jika logo sudah siap, pastikan file 'LogoBGC.png' ada di folder public/img -->
+            <!-- Teks Nama Perusahaan Lengkap -->
+            <h2>CV. Bangkit Global Construction</h2>
+            
+            <hr style="width: 60px; border: 2px solid #b02a37; opacity: 1; margin-top: 15px; margin-bottom: 25px;">
+            
+            <!-- Logo -->
+            <!-- Pastikan file 'LogoBGC.png' ada di folder public/img/ -->
             <img src="{{ asset('img/LogoBGC.png') }}" alt="Logo CV. BGC" onerror="this.style.display='none'">
-            <h2>CV. BGC</h2>
-            <p>Bangkit Global Construction</p>
-            <hr style="width: 50px; border: 2px solid #b02a37; opacity: 1;">
-            <small class="mt-3">Sistem Manajemen Proyek Terpadu</small>
+            
+            <!-- Tulisan Sistem Manajemen di Bawah Logo -->
+            <p class="mt-4" style="font-size: 1rem; opacity: 0.9;">Sistem Manajemen Proyek Terpadu</p>
         </div>
 
         <!-- BAGIAN KANAN: Form Login -->
         <div class="login-right">
-            <h3>Welcome Back!</h3>
+            <h3>Welcome!</h3>
             
             <form method="POST" action="{{ route('login') }}">
                 @csrf

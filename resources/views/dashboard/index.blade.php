@@ -86,8 +86,9 @@
         background: linear-gradient(135deg, #007b8a 0%, #00a8b5 100%) !important; 
         color: white !important;
     }
+    /* Warna Selesai Diubah Menjadi Biru Muda */
     .card-solid-teal {
-        background: linear-gradient(135deg, #00a8b5 0%, #00d2d3 100%) !important; 
+        background: linear-gradient(135deg, #0096c7 0%, #00b4d8 100%) !important; 
         color: white !important;
     }
     .card-solid-red {
@@ -211,7 +212,7 @@
                 </div>
             </div>
 
-            <!-- Selesai -->
+            <!-- Selesai (Sekarang Biru) -->
             <div class="col-xl-3 col-md-6 mb-4">
                 <div class="card stat-card card-solid-teal h-100">
                     <div class="card-body d-flex justify-content-between align-items-center">
