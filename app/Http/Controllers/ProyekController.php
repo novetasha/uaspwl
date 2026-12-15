@@ -6,11 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Proyek;
 use App\Models\User;
 use App\Models\Pekerjaan;
-use Illuminate\Support\Facades\Auth; // <-- TAMBAHKAN INI
+use Illuminate\Support\Facades\Auth;
 
 class ProyekController extends Controller
 {
-    // Menampilkan daftar semua proyek (Admin)
     public function index()
     {
         $proyek = Proyek::with('pic')->latest()->get();
@@ -32,11 +31,23 @@ class ProyekController extends Controller
             'lokasi' => 'required|string|max:255',
             'nilai_kontrak' => 'required|numeric',
             'tanggal_mulai' => 'required|date',
-            'tanggal_estimasi_selesai' => 'required|date',
+            'tanggal_estimasi_selesai' => 'required|date|after_or_equal:today|after:tanggal_mulai',
             'pic_id' => 'required|exists:users,id',
+        ], [
+            'nama_proyek.required' => 'Nama Proyek wajib diisi.',
+            'lokasi.required' => 'Lokasi wajib diisi.',
+            'nilai_kontrak.required' => 'Nilai Kontrak wajib diisi.',
+            'nilai_kontrak.numeric' => 'Nilai Kontrak harus berupa angka.',
+            'tanggal_mulai.required' => 'Tanggal Mulai wajib diisi.',
+            'tanggal_mulai.date' => 'Tanggal Mulai tidak valid.',
+            'tanggal_estimasi_selesai.required' => 'Estimasi Selesai wajib diisi.',
+            'tanggal_estimasi_selesai.date' => 'Estimasi Selesai tidak valid.',
+            'tanggal_estimasi_selesai.after_or_equal' => 'Estimasi Selesai tidak boleh tanggal yang sudah lewat.',
+            'tanggal_estimasi_selesai.after' => 'Estimasi Selesai harus setelah Tanggal Mulai.',
+            'pic_id.required' => 'PIC wajib dipilih.',
+            'pic_id.exists' => 'PIC yang dipilih tidak valid.',
         ]);
 
-        // 1. Simpan Proyek
         $proyek = Proyek::create([
             'nama_proyek' => $request->nama_proyek,
             'lokasi' => $request->lokasi,
@@ -48,7 +59,6 @@ class ProyekController extends Controller
             'pic_id' => $request->pic_id,
         ]);
 
-        // 2. OTOMATIS BUAT 5 PEKERJAAN STANDAR
         $pekerjaanStandar = [
             'Pekerjaan Persiapan & Sipil',
             'Pekerjaan Struktur & Arsitektur',
@@ -91,9 +101,24 @@ class ProyekController extends Controller
             'lokasi' => 'required|string|max:255',
             'nilai_kontrak' => 'required|numeric',
             'tanggal_mulai' => 'required|date',
-            'tanggal_estimasi_selesai' => 'required|date',
+            'tanggal_estimasi_selesai' => 'required|date|after_or_equal:today|after:tanggal_mulai',
             'pic_id' => 'required|exists:users,id',
             'status' => 'required|in:Baru,Berjalan,Selesai',
+        ], [
+            'nama_proyek.required' => 'Nama Proyek wajib diisi.',
+            'lokasi.required' => 'Lokasi wajib diisi.',
+            'nilai_kontrak.required' => 'Nilai Kontrak wajib diisi.',
+            'nilai_kontrak.numeric' => 'Nilai Kontrak harus berupa angka.',
+            'tanggal_mulai.required' => 'Tanggal Mulai wajib diisi.',
+            'tanggal_mulai.date' => 'Tanggal Mulai tidak valid.',
+            'tanggal_estimasi_selesai.required' => 'Estimasi Selesai wajib diisi.',
+            'tanggal_estimasi_selesai.date' => 'Estimasi Selesai tidak valid.',
+            'tanggal_estimasi_selesai.after_or_equal' => 'Estimasi Selesai tidak boleh tanggal yang sudah lewat.',
+            'tanggal_estimasi_selesai.after' => 'Estimasi Selesai harus setelah Tanggal Mulai.',
+            'pic_id.required' => 'PIC wajib dipilih.',
+            'pic_id.exists' => 'PIC yang dipilih tidak valid.',
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status harus Baru, Berjalan, atau Selesai.',
         ]);
 
         $proyek = Proyek::findOrFail($id);
@@ -102,7 +127,6 @@ class ProyekController extends Controller
         return redirect()->route('proyek.index')->with('success', 'Proyek berhasil diperbarui.');
     }
 
-    // Menghapus proyek
     public function destroy($id)
     {
         $proyek = Proyek::findOrFail($id);
@@ -111,9 +135,7 @@ class ProyekController extends Controller
         return redirect()->route('proyek.index')->with('success', 'Proyek berhasil dihapus.');
     }
 
-    // =========================================================
-    // FUNGSI KHUSUS UNTUK PIC (TAMBAHKAN INI)
-    // =========================================================
+    // FUNGSI KHUSUS UNTUK PIC
 
     // Menampilkan daftar proyek untuk PIC yang login
     public function indexPic(Request $request)
@@ -142,7 +164,6 @@ class ProyekController extends Controller
     {
         $proyek = Proyek::with('pekerjaan')->findOrFail($id);
         
-        // Pastikan PIC hanya bisa melihat proyeknya sendiri
         if ($proyek->pic_id != Auth::id()) {
             abort(403, 'Anda tidak memiliki akses ke proyek ini.');
         }
